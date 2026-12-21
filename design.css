@@ -1,0 +1,16 @@
+/* Shared presentation only. Retain module accent choices and state classes. */
+html body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif!important}
+html:root:not(.light){--base:#101014;--panel:#1c1c20;--control:#2c2c30}
+html:root.light{--base:#f2f2f7;--panel:white;--control:#e9e9ee}
+html[data-theme=light] body{background:#f2f2f7!important}
+html[data-theme=dark] body{background:#101014!important}
+html body :is(.tile,.card,.main-card,.song-card,.records,.panel){border-radius:22px;box-shadow:0 3px 14px #00000008,inset 0 0 0 .6px #8882}
+html body :is(h1,.page-title,.big-title){font-weight:750;letter-spacing:-.035em}
+html body :is(dialog,.sheet,.modal-content){border-radius:26px}
+html body :is(.tabbar-inner,body>nav:not(.tabbar)){backdrop-filter:saturate(175%) blur(25px);-webkit-backdrop-filter:saturate(175%) blur(25px);box-shadow:0 -1px 12px #00000008}
+html body :is(.tabbar-inner,body>nav) button{min-height:44px}
+html body :is(.go,.save-btn,.primary-btn){border-radius:16px;min-height:44px;font-weight:650}
+button:active{opacity:.72}
+:focus-visible{outline:3px solid #409cff;outline-offset:2px}
+@media(pointer:coarse){input:not([type=checkbox],[type=radio]),textarea,select{font-size:16px!important}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

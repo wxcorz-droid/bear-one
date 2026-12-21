@@ -1,0 +1,734 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name=apple-mobile-web-app-capable content=yes><meta name=theme-color content="#101114"><title>熊仔 Studio</title><link rel=apple-touch-icon href="../icon.png">
+<style>
+*{box-sizing:border-box}body{background:#101114;color:#fafafa;margin:auto;max-width:940px;font:16px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:calc(24px + env(safe-area-inset-top)) 20px 100px}button,input,textarea,select{font:inherit;color:inherit;background:#212328;border:none;border-radius:15px;padding:14px;cursor:pointer}button:active{transform:scale(.97)}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:23px}header b{letter-spacing:1px}small,p{color:#aaaeb8;font-size:13px;line-height:1.7}h2{font-size:19px;margin:26px 0 14px}h1{font-size:29px;margin:12px 0}svg{width:24px;height:24px;vertical-align:middle}i{display:inline-grid;place-items:center;background:#d1f99c;color:#131613;border-radius:13px;width:39px;height:39px;margin-right:9px}section,article{background:#1b1d21;border-radius:23px;padding:20px;margin:12px 0}section{position:relative;overflow:hidden;background:linear-gradient(120deg,#dafaab,#a4de91);color:#142319;padding:24px}canvas{position:absolute;right:0;top:0;height:100%;width:56%}section>*:not(canvas){position:relative}section button{background:#142319;color:white;border-radius:40px;padding:11px 18px;margin-top:15px;font-size:14px}section small{color:#39533a}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{text-align:left;padding:17px;background:#1d1f24;border-radius:21px}.tile b,.tile small{display:block}.tile b{margin:15px 0 3px;font-size:17px}.tile i{background:color-mix(in srgb,currentColor 10%,transparent)}nav{position:fixed;bottom:0;left:0;right:0;background:#15161af5;border-top:1px solid #ffffff10;padding:8px 6% calc(8px + env(safe-area-inset-bottom));justify-content:space-evenly}nav button{background:none;color:#9699a4;font-size:12px;padding:3px 25px}nav svg{display:block;margin:0 auto 4px}.active{color:#cafa99}.go{background:#cefa9e;color:#162013;font-weight:bold}input,textarea,select{width:100%;background:#303238;margin:6px 0;min-width:0}button{flex-shrink:0}.full{width:100%;margin-top:10px}.line{border-bottom:1px solid #ffffff12;padding:9px 0;overflow-wrap:anywhere}.line button{background:none;text-align:left;padding:9px}.line button:first-child{flex:1;min-width:0}.center{text-align:center}.big{font-size:48px;font-weight:600;margin:24px 0;font-variant-numeric:tabular-nums}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:26px/1.9 inherit;font-size:26px;line-height:1.9;height:51vh;overflow:auto;padding-bottom:40vh}textarea{height:150px} @media(min-width:690px){.grid{grid-template-columns:repeat(3,1fr)}section{padding:35px}.tile{padding:23px}main{max-width:650px;margin:auto}}
+.dates{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:14px 0;text-align:center}.month{padding:12px;text-align:center}.month .row button{padding:5px 16px;font-size:24px}.date{padding:8px 0 3px;background:transparent;border-radius:12px;font-variant-numeric:tabular-nums}.date div{height:12px;line-height:6px}em{display:inline-block;background:#cefa9e;width:6px;height:6px;border-radius:50%;margin:0 2px}.pending{background:#ffb268}.now{box-shadow:inset 0 0 0 1px #cefa9e;color:#cefa9e}.pick{background:#46593b;color:white}.quick button{flex:1;padding:12px 0}.entry{display:block;text-align:left;width:100%;margin-bottom:8px;overflow-wrap:anywhere}.entry:disabled{opacity:1}.month small{color:#c0c3ca}
+:root{color-scheme:dark;--base:#101116;--panel:#1d1f27;--control:#292c36;--ink:#f6f6fb;--sub:#b3b6c6;--line:#ffffff19;--lime:#bdec87;--violet:#c5a6ff;--orange:#ffb674;--sky:#8acbff;--mint:#65dfcc;--rose:#ff9ec6;--on:#111622;--soft:12%;--strong:22%}
+:root.light{color-scheme:light;--base:#f6f7fb;--panel:#fff;--control:#e9ebf3;--ink:#202331;--sub:#555c70;--line:#20244316;--lime:#477618;--violet:#7542bf;--orange:#a04b06;--sky:#1166ad;--mint:#00756b;--rose:#b62c65;--on:white;--soft:8%;--strong:17%}
+body{background:var(--base);color:var(--ink);accent-color:var(--accent)}
+body, [data-cat="0"]{--accent:var(--lime)}
+[data-cat="1"]{--accent:var(--violet)}[data-cat="2"]{--accent:var(--orange)}[data-cat="3"]{--accent:var(--sky)}[data-cat="4"]{--accent:var(--mint)}[data-cat="5"]{--accent:var(--rose)}
+button,input,textarea,select{background:var(--control);color:var(--ink)}
+nav{background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);border-color:var(--line)}
+nav button{background:none;color:var(--sub);padding-inline:15px}
+small,p,.month small{color:var(--sub)}
+article,.tile,.chip,.entry,.line[data-cat],header button,.full.row{background:var(--panel);background:linear-gradient(120deg,color-mix(in srgb,var(--accent) var(--strong),var(--panel)),color-mix(in srgb,var(--accent) var(--soft),var(--panel)));border:1px solid color-mix(in srgb,var(--accent) 18%,transparent)}
+article{background:color-mix(in srgb,var(--accent) 5%,var(--panel))}
+.tile b,.tile i,.tile .row small,header b,.big,.active,.now,header button,.chip,.entry,.line[data-cat] button:first-child{color:var(--accent)}
+.tile i{background:color-mix(in srgb,var(--accent) 15%,var(--panel))}
+.tile{min-width:0}.go,header i{background:var(--accent);color:var(--on)}
+header i{vertical-align:middle}header button{padding:10px 12px}header{gap:5px}header b{letter-spacing:0}header .brand{color:var(--ink)}
+#mode{font-size:14px;line-height:22px;color:var(--ink);padding:9px 12px}
+.date{background:none}.now{box-shadow:inset 0 0 0 1px var(--accent)}.pick{background:var(--accent);color:var(--on)}
+em{background:var(--lime)}.pending{background:var(--orange)}.pick em{background:var(--on)}.pick .pending{background:#ff922f;box-shadow:0 0 0 1px #663800}
+.line{border-color:var(--line)}.line[data-cat]{border-radius:15px;margin:8px 0;padding:2px 4px}
+.chip{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:13px;margin:7px 0;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.entry,.line button:first-child{display:flex;align-items:center;gap:9px;line-height:1.5;overflow-wrap:anywhere}
+.entry:disabled{color:var(--accent);-webkit-text-fill-color:currentColor}
+.mark{display:inline-grid;place-items:center;border:1.5px solid currentColor;border-radius:50%;width:19px;height:19px;flex:none;font-size:13px}
+.checked .mark{background:var(--accent);color:var(--on);border:none}.checked .label{text-decoration:line-through;color:var(--sub)}
+.symbol{font-size:19px;flex:none}.label{min-width:0;text-align:left}.stats{display:flex;gap:6px;flex-wrap:wrap}.stats .chip{font-size:13px;padding:5px 9px;margin:0}
+section{background:linear-gradient(115deg,#dcffae,#a0e6c7 56%,#9ec9fe)}section button{background:#142319;color:white}
+@media(max-width:400px){body{padding-left:14px;padding-right:14px}header small{font-size:11px}header i{width:32px;height:32px;margin-right:5px}#mode{padding:8px}article{padding:14px}.tile{padding:14px}.month{padding:9px}.line button{padding:8px 5px}.grid{gap:10px}}
+@media(max-width:355px){header small{display:none}}
+header button.brand{display:flex;align-items:center;background:none;border:none;min-width:0;flex-shrink:1;padding:0;text-align:left}
+.brand i,header small{flex:none}.brand b{color:var(--ink);overflow-wrap:anywhere;white-space:pre-wrap}.brand span{margin-left:5px;color:var(--sub)}
+section,.samplecover,#choices button{background-size:cover;background-position:center}
+section.photo,.samplecover.photo{color:#fff;background-size:100% 100%}
+.photo canvas{display:none}.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(95deg,#080d21cd,#080d2160 62%,#080d2111)}
+.photo small,.photo h2{color:white;position:relative}
+section button.change{position:absolute;right:13px;top:13px;margin:0;font-size:13px;padding:9px 13px;background:#111826aa;backdrop-filter:blur(10px)}
+dialog{width:min(460px,95vw);max-height:91dvh;background:var(--panel);color:var(--ink);border:none;border-radius:24px;padding:18px;overscroll-behavior:contain}
+dialog::backdrop{background:#0509169c;backdrop-filter:blur(5px)}
+dialog button{padding:11px 14px}dialog label{font-size:14px}dialog .row{margin:8px 0}
+.samplecover{position:relative;overflow:hidden;padding:20px;border-radius:17px;color:#142319;aspect-ratio:2.2;display:flex;justify-content:center;flex-direction:column}
+.samplecover:not(.photo) small{color:#314a32}.samplecover h2{margin:8px 0;font-size:24px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:13px 0}
+#choices button{font-size:12px;padding:32px 0 8px;color:white;border-radius:12px}
+#choices button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:1px}
+#apply{flex:1}#align input{padding:0}
+#listen{width:100%}#player a{padding:12px 16px;text-decoration:none;border-radius:14px}#player b,.clip span{overflow-wrap:anywhere;text-align:left}.clip small{flex:none}.recorder button{flex:1;padding:14px 6px}#finish{background:#a42245;color:white}button:disabled:not(.entry){opacity:.5}.recordLink{background:var(--rose);color:var(--on);font-weight:600}#player{scroll-margin-bottom:105px}.recorder .big{margin:14px 0}
+section button.growthTap{position:absolute;inset:0;width:100%;height:100%;background:transparent;margin:0;border-radius:inherit;z-index:1}
+section button:not(.growthTap){z-index:2}#growthHint{display:inline-block;font-weight:600;letter-spacing:.4px}
+.styles button{flex:1;padding:12px 2px;font-size:14px}.styles button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:bold}
+.garden{margin:15px 0;background:#12161f;border-radius:26px;overflow:hidden;color:white}
+.garden svg{display:block;width:100%;height:auto}
+.level{padding:18px 22px}.level b{color:var(--glow);font-size:19px}.level small{color:#dddfe5}.level span{font-size:14px}
+.segments{display:flex;gap:5px;margin:14px 0 9px}.segments i{flex:1;margin:0;height:7px;width:auto;background:#383e49}.segments .filled{background:var(--glow)}
+.records>div{text-align:center;flex:1;background:var(--panel);border-radius:17px;padding:14px 0}.records b{display:block;font-size:24px}
+.recent{padding:13px}.recent .row button{padding:8px 11px;font-size:13px}.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:10px}.week button{background:none;padding:4px 0;min-width:0}.week span{display:grid;place-items:center;border-radius:50%;width:32px;height:32px;margin:5px auto;background:var(--control);font-size:14px}.week .hit{background:var(--accent);color:var(--on)}
+@media(min-width:700px){.garden{display:flex;align-items:center}.garden svg{width:54%}.level{flex:1}}
+@media(max-width:370px){.week span{width:27px;height:27px}}
+.noteBtn{padding:10px 9px;font-size:14px;color:var(--accent)}#noteText{height:28dvh;line-height:1.6;resize:vertical;cursor:text}.oldNote small{flex:none}.oldNote span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#oldNotes{max-height:23dvh;overflow:auto;margin-bottom:12px}.milestone{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.milestone span{text-align:center;background:var(--control);border-radius:9px;padding:10px 0;font-size:13px}.milestone .earned{color:var(--on);background:var(--accent)}.reward strong,summary{color:var(--accent)}summary{cursor:pointer;font-size:14px}.reward{padding:16px}.reward p{margin:10px 0}details{margin:12px 0}#growthHint{background:#15201cc7;color:white;padding:6px 10px;border-radius:18px}header{flex-wrap:wrap}header:has(.brand){flex-wrap:nowrap}@media(max-width:380px){header:has(.noteBtn) button{padding:8px}header:has(.noteBtn){font-size:14px}}
+</style><link rel="stylesheet" href="../design.css"><header></header><div id="app"></div><nav></nav>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),names=['个人管理','声乐训练','乐理课堂','英语课堂','体态训练','歌手助手'],colors=['#cafa99','#b9adff','#ffbf85','#90ccff','#84e8d5','#ffaabd'],paths=['M4 5h16v16H4zM8 3v4m8-4v4M4 11h16m-12 4h3','M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4','M9 17V5l11-2v12M9 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0m11-2a3 3 0 1 1-6 0 3 3 0 1 1 6 0','M3 5q5-2 9 1 4-3 9-1v15q-5-2-9 1-4-3-9-1zM12 6v15','M10 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M3 9l9 2 9-2m-9 2v4l-5 7m5-7 5 7','M9 5a3 3 0 1 1 6 0v7a3 3 0 1 1-6 0zM5 11a7 7 0 0 0 14 0m-7 7v4m-4 0h8','M3 10l9-7 9 7v11h-7v-7h-4v7H3z','M4 20v-6m8 6V4m8 16V9','M15 5l-7 7 7 7']
+const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[n]+'"/></svg>',esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+let selected='',today;let db=JSON.parse(localStorage.bear1||'{"days":{},"songs":[]}'),page=6,timer,day,d,ctx,idx=0
+function save(){localStorage.bear1=JSON.stringify(db)}
+const systemTheme=matchMedia('(prefers-color-scheme: light)')
+let mode=Number(localStorage.bearTheme||0)
+function theme(){
+ let light=mode===1||(mode===0&&systemTheme.matches)
+ document.documentElement.classList.toggle('light',light)
+ $('meta[name=theme-color]').content=light?'#f6f7fb':'#101116'
+ if($('#mode'))$('#mode').textContent=['◐ 自动','☀️ 白天','🌙 夜间'][mode]
+}
+function switchMode(){mode=(mode+1)%3;localStorage.bearTheme=mode;theme()}
+systemTheme.addEventListener('change',theme)
+const categories=[
+ [3,'🔤',/英语|英文|音标|跟读|自然拼读|单词|口语|外语|听力|词汇|语法|拼写|阅读/],
+ [2,'🎹',/乐理|音程|全音|半音|和弦|听音|视唱|读谱|节奏|拍号|五线谱|识谱|调式/],
+ [5,'🎧',/歌单|歌词|录制|回听|提词|曲目|歌曲|驻唱|演出|录音|排练|演唱|舞台/],
+ [1,'🎤',/声乐|唱歌|练声|哼鸣|颤音|换声|气息|发声|高音|低音|音准|音区|开嗓|热嗓|唇颤|呼吸/],
+ [4,'🕺',/舞蹈|跳舞|kpop|k-pop/i],
+ [4,'💪',/力量|健身|俯卧撑|平板|死虫|深蹲|哑铃|腹肌|引体|核心|卧推/],
+ [4,'🏃',/跑步|快走|有氧|骑行|游泳|运动/],
+ [4,'🧘',/体态|靠墙|拉伸|肩颈|放松|瑜伽|伸展|挺胸|收腹/],
+ [0,'💧',/喝水|饮水|补水/],[0,'🌙',/睡眠|休息|睡觉/],[0,'🥗',/饮食|吃饭|蔬菜|餐/],[0,'📝',/总结|复盘/]
+]
+const leading=/^(?:\p{Extended_Pictographic}|\p{Regional_Indicator})(?:\uFE0F|\p{Emoji_Modifier}|\u200D\p{Extended_Pictographic}|\p{Regional_Indicator})*/u
+function plain(s){return s.trim().replace(leading,'').trim()}
+function taskInfo(s){
+ let title=plain(s)||s,emoji=s.trim().match(leading)?.[0]
+ let [id,auto]=categories.find(r=>r[2].test(title))||categories.find(r=>r[1]===emoji)||[0,'📌']
+ return {id,emoji:emoji||auto,title}
+}
+function taskLabel(s,done){
+ let a=taskInfo(s)
+ return (done===undefined?'':'<span class=mark>'+(done?'✓':'')+'</span>')+'<span class=symbol>'+esc(a.emoji)+'</span><span class=label>'+esc(a.title)+'</span>'
+}
+function chip(s){return '<div class=chip data-cat="'+taskInfo(s).id+'">'+taskLabel(s)+'</div>'}
+function sameTask(a,b){return (plain(a)||a).replace(/\s/g,'')===(plain(b)||b).replace(/\s/g,'')}
+
+const defaultName='熊仔 Studio'
+let prefs=JSON.parse(localStorage.bearHome||'{}'),draft
+const designs=['原版声波','海上落日','月光雪峰','林间晨雾','霓虹舞台','我的照片']
+function backdrop(n,photo){
+ if(n===5)return 'url("'+photo+'")'
+ if(!n)return 'linear-gradient(115deg,#dcffae,#a0e6c7 56%,#9ec9fe)'
+ let [high,low,far,near,sun]=[
+ [],['#854779','#ffad74','#993f68','#4c284d','#ffedb6'],['#101337','#5363ba','#494b93','#151c43','#e0e8ff'],['#439c9a','#f4e9af','#438779','#103f44','#fff6c5'],['#100f2c','#632072','#f5baff','#55e6ff','#ff55be']
+ ][n]
+ let art='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" preserveAspectRatio="none" width="100%" height="100%"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="'+high+'"/><stop offset="1" stop-color="'+low+'"/></linearGradient></defs><path fill="url(#g)" d="M0 0H900V480H0Z"/>'
+ if(n!==4)art+='<circle cx="666" cy="'+(n===1?230:142)+'" r="'+(n===2?44:75)+'" fill="'+sun+'"/>'
+ if(n===1){
+ art+='<path fill="'+far+'" d="M0 272H900V480H0Z"/>'
+ for(let i=0;i<32;i++)art+='<rect x="'+(590+Math.sin(i*6.7)*34+i)+'" y="'+(274+6*i)+'" width="'+(143-i*3)+'" height="3" fill="#ffc098" opacity=".75"/>'
+ art+='<path fill="'+near+'" d="M0 180Q300 260 430 376L750 480H0ZM900 260L785 361L700 380L900 400Z"/>'
+ }
+ if(n===2){
+ for(let i=0;i<85;i++)art+='<circle cx="'+i*157%900+'" cy="'+i*i*23%236+'" r="'+(i%3+.5)/1.5+'" fill="white"/>'
+ art+='<path fill="'+far+'" d="M0 320L320 145L512 318L756 200L900 315V480H0Z"/><path fill="#abbef3" d="M630 261L756 200L850 275L763 245L727 260L750 222Z"/><path fill="'+near+'" d="M0 310L180 260L453 414L585 318L718 365L900 279V480H0Z"/>'
+ }
+ if(n===3)for(let j=0;j<4;j++){
+ let y=185+75*j
+ art+='<path fill="'+(j<2?far:near)+'" opacity="'+(.42+j*.18)+'" d="M0 '+y+' Q225 '+(y-130)+' 450 '+y+' T900 '+(y-30)+'V480H0Z"/>'
+ for(let i=0;i<28;i++)art+='<path fill="'+(j<2?far:near)+'" opacity=".72" d="M'+(900-i*15)+' '+(y-45-i*17%55+Math.sin(i/9)*40)+'l-20 96h40Z"/>'
+ }
+ if(n===4){
+ for(let j=0;j<5;j++)art+='<path fill="'+(j%2?near:sun)+'" opacity=".25" d="M'+(j*204)+' 0l'+(400-j*175)+' 420h155Z"/>'
+ for(let i=0;i<55;i++){let h=28+Math.abs(Math.sin(i*.24)*Math.cos(i*.43))*195;art+='<rect x="'+i*17+'" y="'+(282-h/2)+'" width="9" height="'+h+'" rx="5" fill="'+(i%3?far:near)+'"/>'}
+ }
+ return 'url("data:image/svg+xml,'+encodeURIComponent(art+'</svg>')+'")'
+}
+function decorate(el,settings){
+ el.classList.toggle('photo',!!settings.n)
+ el.style.backgroundSize=settings.n===5?'cover':'100% 100%';el.style.backgroundImage=backdrop(settings.n,settings.photo)
+ el.style.backgroundPosition='center '+(settings.y??50)+'%'
+}
+function home(){
+ document.title=prefs.name||defaultName
+ $('.brand').outerHTML='<button class="brand" onclick="customize(true)" aria-label="修改首页名称"><i>'+icon(1)+'</i><b></b><span>✎</span></button>'
+ $('.brand b').textContent=document.title
+ decorate($('section'),prefs)
+ $('section').insertAdjacentHTML('beforeend','<button class="change" onclick="customize(false)" aria-label="更换今日计划封面">▧ 换封面</button>')
+}
+function customize(focusName){
+ draft={...prefs}
+ let box=document.createElement('dialog')
+ box.innerHTML='<div class=row><b>自定义首页</b><button onclick="this.closest(&quot;dialog&quot;).close()">取消</button></div><label>首页名称<input id=nickname placeholder="熊仔 Studio"></label><div class=row><b>今日计划封面</b><button id=pick>＋ 上传照片</button></div><input hidden type=file accept="image/*" id=filepick><div class=samplecover><small>今日计划</small><h2>找到你的节奏</h2></div><div id=choices></div><label id=align>上下调整<input type=range min=0 max=100></label><small id=notice>仅保存在此浏览器，照片不会上传。</small><div class="row full"><button id=reset>恢复默认</button><button class=go id=apply>保存更改</button></div>'
+ document.body.append(box)
+ box.onclose=()=>{box.remove()}
+ $('#nickname').value=prefs.name||defaultName
+ $('#pick').onclick=()=>$('#filepick').click()
+ $('#filepick').onchange=async function(){
+ let f=this.files[0];if(!f)return
+ let url=URL.createObjectURL(f)
+ let img=new Image();img.src=url
+ $('#apply').disabled=$('#pick').disabled=$('#reset').disabled=true
+ $('#notice').textContent='正在本机处理图片…'
+ try{
+ await img.decode()
+ if(!box.open)return
+ let c=document.createElement('canvas'),scale=Math.min(1,1440/Math.max(img.naturalWidth,img.naturalHeight))
+ c.width=Math.max(1,Math.round(img.naturalWidth*scale));c.height=Math.max(1,Math.round(img.naturalHeight*scale));c.getContext('2d').drawImage(img,0,0,c.width,c.height)
+ let data=c.toDataURL('image/jpeg',.83);if(data.length<50)throw Error()
+ draft.photo=data;draft.y=50;choose(5)
+ $('#notice').textContent='图片只保存在本机，可拖动滑块调整位置。'
+ }catch{if(box.open)$('#notice').textContent='图片无法读取，请换用 JPG 或 PNG。'}
+ finally{URL.revokeObjectURL(url);if(box.open){$('#apply').disabled=$('#pick').disabled=$('#reset').disabled=false;this.value=''}}
+ }
+ $('#align input').oninput=e=>{draft.y=e.target.value;decorate($('.samplecover'),draft)}
+ $('#reset').onclick=()=>{$('#nickname').value=defaultName;draft={};choose(0);$('#notice').textContent='保存后将恢复原版并移除自选照片。'}
+ $('#apply').onclick=()=>{
+ draft.name=$('#nickname').value.trim()||defaultName
+ try{localStorage.bearHome=JSON.stringify(draft)}catch{$('#notice').textContent='本机存储空间不足，请换用较小的照片。';return}
+ prefs=draft;box.close();render(6)
+ }
+ choose(draft.n||0);box.showModal()
+ if(focusName){$('#nickname').focus();$('#nickname').select()}
+}
+function choose(n){
+ draft.n=n;decorate($('.samplecover'),draft)
+ $('#align').hidden=n!==5;$('#align input').value=draft.y??50
+ $('#choices').replaceChildren()
+ designs.slice(0,draft.photo?6:5).forEach((name,i)=>{
+ let b=document.createElement('button');b.textContent=(n===i?'✓ ':'')+name
+ b.style.backgroundImage='linear-gradient(#13152a22,#10101ccc),'+backdrop(i,draft.photo)
+ b.setAttribute('aria-pressed',String(n===i));b.onclick=()=>choose(i);$('#choices').append(b)
+ })
+}
+
+let takes=[],session=null,clipURL='',voiceDB,dbError=false
+function storeClip(action,...args){
+ return new Promise((resolve,reject)=>{
+ let tx=voiceDB.transaction('clips',action==='get'||action==='getAllKeys'?'readonly':'readwrite')
+ let req=tx.objectStore('clips')[action](...args)
+ tx.oncomplete=()=>resolve(req.result)
+ tx.onabort=()=>reject(tx.error)
+ })
+}
+async function readTakes(){
+ takes=(await storeClip('getAllKeys')).reverse()
+ if($('#takeList'))showTakes()
+ if(page===7)calendar(selected||today)
+ if(page===8)growth()
+ if(page===6)coverStats()
+}
+function initVoice(){
+ function fail(){dbError=true;if($('#takeList'))showTakes()}
+ try{
+ let req=indexedDB.open('bear-studio-voice',1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('clips')
+ req.onsuccess=()=>{voiceDB=req.result;readTakes().catch(fail)}
+ req.onerror=fail
+ }catch{fail()}
+}
+function recDate(t){let v=new Date(t);v.setHours(v.getHours()-4);return v.toLocaleDateString('sv-SE')}
+function recTime(t){return new Date(t).toTimeString().slice(0,5)}
+function elapsed(ms){let s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function closeAudio(){
+ let el=$('#listen');if(el){el.pause();el.removeAttribute('src');el.load()}
+ if(clipURL)URL.revokeObjectURL(clipURL);clipURL=''
+}
+function studio(filter=''){
+ if(session)return
+ render(5)
+ $('main').innerHTML='<article class="center recorder"><b>练声录音</b><div class=big id=counter>00:00</div><input id=takeName maxlength=55 placeholder="练习名称（可选）" aria-label="练习名称"><div class="row full"><button class=go id=record onclick="beginTake()">● 开始录音</button><button id=finish hidden onclick="finishTake()">■ 停止并保存</button></div><p id=recStatus role=status>录音时请保持页面开启，避免锁屏。</p></article><div id=player></div><div class=row><b>录音记录</b><button onclick="render(5)">返回歌单</button></div><div class=row><input type=date aria-label="录音日期" id=recDay onchange="showTakes()"><button onclick="allTakes()">全部</button></div><div id=takeList></div><small>凌晨 4 点换日 · 仅存于此浏览器。清除网站数据会删除录音，请及时导出。</small>'
+ $('#recDay').value=filter;showTakes()
+}
+function allTakes(){$('#recDay').value='';showTakes()}
+function showTakes(){
+ let pick=$('#recDay').value,list=$('#takeList')
+ list.replaceChildren()
+ let previous=''
+ for(let key of takes){
+ if(pick&&key[0]!==pick)continue
+ if(previous!==key[0]){let label=document.createElement('p');previous=label.textContent=key[0];list.append(label)}
+ let b=document.createElement('button');b.className='row full clip'
+ b.innerHTML='<span>▶　'+esc(key[3])+'</span><small>'+recTime(key[1])+' · '+elapsed(key[2])+'</small>'
+ b.onclick=async()=>{if(session)return;try{let blob=await storeClip('get',key);if(!session&&list.isConnected&&blob)listen(key,blob,true)}catch{alert('无法读取录音')}}
+ list.append(b)
+ }
+ if(!previous)list.innerHTML='<p>'+(dbError?'浏览器存储不可用，请在录音后立即导出。':'还没有录音')+'</p>'
+}
+function listen(key,blob,saved){
+ closeAudio()
+ let p=$('#player'),ext=blob.type.includes('mp4')?'m4a':blob.type.includes('ogg')?'ogg':'webm'
+ clipURL=URL.createObjectURL(blob)
+ p.innerHTML='<article><b>'+esc(key[3])+'</b><p>'+key[0]+' · '+recTime(key[1])+' · '+elapsed(key[2])+'</p><audio id=listen controls playsinline preload=metadata></audio><div class="row full"><a class=go>导出录音</a>'+(saved?'<button id=deleteClip>删除</button>':'')+'</div></article>'
+ $('#listen').src=clipURL
+ let a=$('#player a');a.href=clipURL;a.download=key[0]+'-'+key[1]+'-'+key[3].replace(/[\\/:*?"<>|]/g,'_')+'.'+ext
+ if(saved)$('#deleteClip').onclick=async()=>{
+ if(!confirm('删除这条录音？删除后无法恢复。'))return
+ try{await storeClip('delete',key);closeAudio();p.replaceChildren();await readTakes();if($('#recStatus'))$('#recStatus').textContent='已删除录音'}catch{alert('删除失败')}
+ }
+ p.scrollIntoView({block:'nearest'})
+}
+function lockRec(v){
+ document.querySelectorAll('header button,nav button,main button:not(#record):not(#finish),#recDay,#takeName').forEach(el=>el.disabled=v)
+}
+function resetRec(msg){
+ if(session){clearInterval(session.tick);session.stream?.getTracks().forEach(t=>t.stop())}
+ session=null;lockRec(false)
+ $('#record').disabled=false;$('#record').textContent='● 开始录音';$('#finish').hidden=true;$('#recStatus').textContent=msg
+}
+async function beginTake(){
+ let btn=$('#record'),status=$('#recStatus')
+ if(session){
+ let s=session
+ try{
+ if(s.rec.state==='recording'){s.rec.pause();s.total+=performance.now()-s.start;btn.textContent='继续';status.textContent='已暂停'}
+ else if(s.rec.state==='paused'){s.rec.resume();s.start=performance.now();btn.textContent='暂停';status.textContent='正在录音'}
+ }catch{finishTake()}
+ return
+ }
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='无法启用录音，请使用 Safari 打开在线版。';return}
+ if($('#player a')&&!$('#deleteClip')&&!confirm('上一条录音未保存，开始新录音将丢失它。已导出并继续？'))return
+ closeAudio();$('#player').replaceChildren()
+ let s=session={total:0,parts:[]}
+ lockRec(true);btn.disabled=true;status.textContent='请允许使用麦克风…'
+ try{
+ s.stream=await navigator.mediaDevices.getUserMedia({audio:true})
+ let mime=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported?.(t))
+ let r=s.rec=new MediaRecorder(s.stream,mime?{mimeType:mime}:{})
+ r.ondataavailable=e=>{if(e.data.size)s.parts.push(e.data)}
+ r.onerror=()=>{s.interrupted=true;finishTake()}
+ r.onstop=async()=>{
+ if(session!==s)return
+ if(!s.ending)s.interrupted=true
+ clearInterval(s.tick);s.stream.getTracks().forEach(t=>t.stop())
+ btn.disabled=true;$('#finish').hidden=true
+ if(!s.parts.length){resetRec('没有录到声音，请重新录制。');return}
+ let blob=new Blob(s.parts,{type:s.parts[0].type||r.mimeType})
+ let key=[recDate(s.time),s.time,Math.round(s.total||performance.now()-s.start),s.name]
+ let saved=false
+ try{await storeClip('put',blob,key);saved=true;$('#recDay').value=key[0];await readTakes()}catch{}
+ resetRec(saved?(s.interrupted?'录音中断，已保存收到的片段':'已保存 · 可在日历中回听'):'本机保存失败，请立即导出录音。')
+ $('#counter').textContent=elapsed(key[2]);$('#takeName').value='';listen(key,blob,saved)
+ }
+ s.time=Date.now();s.start=performance.now();s.name=$('#takeName').value.trim()||'练声录音'
+ r.start();btn.disabled=false;btn.textContent='暂停';$('#finish').hidden=false;status.textContent='正在录音 · 保持页面开启'
+ $('#counter').textContent='00:00'
+ s.tick=setInterval(()=>{$('#counter').textContent=elapsed(s.total+(r.state==='recording'?performance.now()-s.start:0))},200)
+ }catch(e){resetRec(e.name==='NotAllowedError'?'麦克风未获授权，请在浏览器的网站设置中允许麦克风。':'无法启动麦克风，请检查设备或关闭其他录音应用。')}
+}
+function finishTake(){
+ let s=session;if(!s?.rec||s.ending)return
+ let r=s.rec;s.ending=true
+ if(r.state==='recording')s.total+=performance.now()-s.start
+ clearInterval(s.tick);$('#record').disabled=true;$('#finish').hidden=true;$('#recStatus').textContent='保存中…'
+ if(r.state!=='inactive')r.stop()
+}
+window.addEventListener('beforeunload',e=>{if(session){e.preventDefault();e.returnValue=''}})
+
+let look=Number(localStorage.bearLook||0)
+const looks=['成长树','星座图','黑胶唱片'],inks=['#bafaab','#c4c1ff','#ffd1a1']
+function progressDays(){
+ const out=new Set(takes.map(t=>t[0]).filter(k=>k<=today))
+ for(let [k,a] of Object.entries(db.days))if(k<=today&&(a.done.length||a.count.some(Boolean)))out.add(k)
+ return out
+}
+function notebook(id){
+ if(session)return
+ let prefix='bearNote.'+id+'.',key=today
+ let box=document.createElement('dialog')
+ box.innerHTML='<div class=row><b>'+names[id]+' · 备注</b><button id=closeNote>完成</button></div><div class=row><input aria-label="笔记日期" type=date id=noteDay><button id=noteNow>今天</button></div><textarea aria-label="项目笔记" id=noteText placeholder="写下今天的心得、灵感或下次想练的内容…"></textarea><div class=row><small id=noteHint role=status></small><button class=go id=saveNote>保存笔记</button></div><div id=oldNotes></div><small>笔记仅保存在此浏览器，不计入打卡。</small>'
+ document.body.append(box)
+ let input=$('#noteText'),hint=$('#noteHint'),list=$('#oldNotes'),date=$('#noteDay'),dirty=false
+ function historyList(){
+ list.replaceChildren()
+ for(let k of Object.keys(localStorage).filter(k=>k.startsWith(prefix)).sort().reverse()){
+ let day=k.slice(prefix.length),b=document.createElement('button')
+ b.className='row full oldNote';b.innerHTML='<small></small><span></span>';b.firstChild.textContent=day;b.lastChild.textContent=localStorage.getItem(k).trim()
+ b.onclick=()=>open(day);list.append(b)
+ }
+ }
+ function write(){
+ try{
+ if(input.value.trim())localStorage.setItem(prefix+key,input.value)
+ else localStorage.removeItem(prefix+key)
+ dirty=false;hint.textContent=input.value.trim()?'已保存到本机':'空白笔记不保留';historyList();return true
+ }catch{hint.textContent='保存失败，请先复制内容备份';return false}
+ }
+ function open(day){
+ if(!day||dirty&&!write()){date.value=key;return}
+ key=day;date.value=day;input.value=localStorage.getItem(prefix+key)||'';hint.textContent=input.value?'已保存到本机':'输入即自动保存'
+ }
+ input.oninput=()=>{dirty=true;write()}
+ date.onchange=()=>open(date.value);$('#noteNow').onclick=()=>open(today)
+ $('#saveNote').onclick=write
+ $('#closeNote').onclick=()=>{if(!dirty||write())box.close()}
+ box.oncancel=e=>{if(dirty&&!write())e.preventDefault()}
+ box.onclose=()=>box.remove()
+ open(key);historyList();box.showModal()
+}
+function rewards(){
+ const days=progressDays(),clips={},scores={},bonus={}
+ for(let t of takes)clips[t[0]]=(clips[t[0]]||0)+1
+ let last='',run=0,best=0,base=0,gifts=0
+ for(let k of [...days].sort()){
+ let a=db.days[k],tasks=a?.tasks.length||0,done=a?.done.length||0
+ let training=(a?.count||[]).reduce((x,y)=>x+y,0)+(clips[k]||0)
+ let pts=tasks?Math.max(1,Math.min(done===tasks?10:9,Math.round(10*done/tasks))):Math.min(10,2*training)
+ scores[k]=pts;base+=pts
+ run=last&&shifted(last,1)===k?run+1:1
+ last=k;best=Math.max(best,run)
+ let gift=run%7===3?5:run%7===0?15:0
+ if(gift){bonus[k]=gift;gifts+=gift}
+ }
+ let streak=last===today||last===shifted(today,-1)?run:0
+ return {days,scores,bonus,best,streak,base,gifts,xp:base+gifts}
+}
+function coverStats(){
+ let el=$('#growthHint');if(!el)return
+ let r=rewards()
+ el.textContent='🔥 连续 '+r.streak+' 天　·　今日 '+(r.scores[today]||0)+'/10 分'
+ let heading=$('section h1')
+ if(heading)heading.textContent='我的成长  ›'
+}
+function bonusPanel(r){
+ let phase=r.streak%7,earned=r.bonus[today]||0
+ let title=earned?'🎁 今日额外 +'+earned+' XP':'🎁 连续打卡奖励'
+ let log=Object.entries(r.bonus).reverse().map(([k,v])=>'<p>'+k+'　连续 '+(v===5?3:7)+' 天奖励　+'+v+' XP</p>').join('')
+ return '<article class=reward><div class=row><b>'+title+'</b><small>累计 +'+r.gifts+' XP</small></div><p>今日得分 <strong>'+(r.scores[today]||0)+' / 10</strong>　今日经验 +'+((r.scores[today]||0)+earned)+' XP</p><div class=milestone>'+Array.from({length:7},(_,i)=>'<span class="'+(i<phase||r.streak&&phase===0&&daysToday()?'earned':'')+'">'+(i===2?'+5':i===6?'+15':i+1)+'</span>').join('')+'</div><p>再打卡 '+(phase<3?3-phase:7-phase)+' 天可领 +'+(phase<3?5:15)+' XP</p>'+(log?'<details><summary>奖励记录</summary>'+log+'</details>':'')+'</article>'
+ function daysToday(){return r.days.has(today)}
+}
+function illustration(style,n){
+ const lit=n%7,lv=Math.floor(n/7)+1
+ const repeat=(count,f)=>Array.from({length:count},(_,i)=>f(i)).join('')
+ const dot=(x,y,r,c,o=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+o+'"/>'
+ const star=(x,y,r,c)=>'<path transform="translate('+x+' '+y+') scale('+r/10+')" d="M0 -11 Q1 -1 10 0 Q1 1 0 11 Q-1 1 -10 0 Q-1 -1 0 -11" fill="'+c+'"/>'
+ let palette=[['#123a36','#3d8d75'],['#131638','#423f86'],['#331e33','#a14a4a']][style]
+ let svg='<svg aria-hidden="true" viewBox="0 0 360 217"><defs><radialGradient id="sky"><stop stop-color="'+palette[1]+'"/><stop offset="1" stop-color="'+palette[0]+'"/></radialGradient><linearGradient id="vinyl" x2="1" y2="1"><stop stop-color="#0d1121"/><stop offset=".32" stop-color="#514354"/><stop offset=".49" stop-color="#10101d"/><stop offset=".8" stop-color="#372739"/><stop offset="1" stop-color="#120d16"/></linearGradient></defs><path fill="url(#sky)" d="M0 0H360V217H0Z"/>'
+ svg+=repeat(Math.min(lv-1,10),i=>star(16+13*i,16,5,inks[style]))
+ svg+=repeat(52,i=>dot((i*173+35)%360,(i*i*37+5)%215,i%3*.46+.45,'white',.18+i%6*.09))
+ if(style===0){
+ svg+=dot(278,43,19,'#fff1be',.92)+'<path fill="#163c39" d="M0 148Q55 113 150 170T360 130V217H0Z"/><path fill="#235548" d="M0 198Q163 146 360 184V217H0Z"/>'
+ svg+=repeat(46,i=>dot(i*113%360,182+i*7%32,1.6,i%2?'#dbfd9f':'#89c799',.65))
+ let size=Math.min(1,.33+n*.078)
+ svg+='<g transform="translate(180 182) scale('+size+')"><path d="M-10 0Q0 -52 -4 -120Q8 -60 10 0" fill="#ffe1a2"/>'
+ let pos=[[-28,-63],[26,-77],[-48,-96],[47,-102],[-28,-125],[25,-134],[0,-147]]
+ for(let i=0;i<Math.min(7,n+2);i++){
+ let [x,y]=pos[i];svg+='<path d="M0 '+(y+34)+'Q'+x+' '+(y+14)+' '+x+' '+y+'" stroke="#e1bc7b" stroke-width="4" fill="none"/>'
+ svg+=dot(x,y,24,['#69bd80','#8ed675','#47a97c'][i%3])+dot(x-5,y-6,17,['#a1e67a','#ceee7a','#79d58f'][i%3])
+ if(i<lit)svg+=dot(x+5,y+6,7,['#ff8e57','#f88898','#ffbe23'][lv%3])+dot(x+3,y+4,2,'#fff6cc')
+ }
+ svg+='</g>'+repeat(Math.min(n,18),i=>star(55+i*53%245,52+i*41%117,4,'#ffef96'))
+ }else if(style===1){
+ let pts=[[51,131],[88,61],[136,95],[183,47],[204,128],[258,163],[305,82]]
+ svg+=repeat(45,i=>dot(i*147%360,i*41%217,.8,'#fff',.55))
+ svg+='<ellipse cx="180" cy="110" rx="174" ry="52" fill="none" stroke="#bdaaff" opacity=".25" transform="rotate(-18 180 110)"/>'
+ let count=lit
+ for(let i=0;i<7;i++){
+ let [x,y]=pts[i],on=i<count
+ if(i)svg+='<path d="M'+pts[i-1].join(' ')+' L'+x+' '+y+'" stroke="'+(on?'#d6d4ff':'#847fc1')+'" stroke-dasharray="'+(on?'0':'4 5')+'"/>'
+ svg+=dot(x,y,17,on?'#9eabff':'#504da1',.28)+star(x,y,on?13:6,on?'#fff8be':'#aca8db')
+ }
+ }else{
+ svg+=repeat(43,i=>{let h=13+Math.abs(Math.sin(i*.67)*Math.cos(i*.19))*93;return '<rect x="'+(10+i*8)+'" y="'+(108-h/2)+'" width="4" height="'+h+'" rx="2" fill="#ffc29b" opacity=".45"/>'})
+ svg+=dot(180,108,89,'url(#vinyl)')+repeat(19,i=>'<circle cx="180" cy="108" r="'+(38+i*2.6)+'" fill="none" stroke="#ffffff" opacity=".12"/>')+dot(180,108,35,'#f59c71')+dot(180,108,6,'#28192a')
+ svg+=repeat(7,i=>'<circle cx="180" cy="108" r="95" fill="none" stroke="'+(i<lit?'#ffdaa9':'#ffffff36')+'" stroke-width="4" stroke-dasharray="77 530" transform="rotate('+(i*360/7-90)+' 180 108)"/>')
+ svg+='<path d="M294 42V104L247 158" fill="none" stroke="#e9d9cd" stroke-width="5" stroke-linecap="round"/>'+dot(294,42,11,'#fff0cd')+dot(294,42,5,'#53374b')
+ }
+ return svg+'</svg>'
+}
+function setLook(i){look=i;localStorage.bearLook=i;growth()}
+function openDay(k){selected=k;render(7)}
+function growth(){
+ let r=rewards(),{days,streak,best,xp}=r,total=days.size,lv=Math.floor(xp/70)+1,part=xp%70
+ let week=Array.from({length:7},(_,i)=>shifted(today,i-6)),active=week.filter(k=>days.has(k)).length
+ let text=part+' / 70 XP · 距升级还差 '+(70-part)+' XP'
+ let m=$('main')
+ m.innerHTML='<div class="row styles">'+looks.map((s,i)=>'<button aria-pressed="'+(i===look)+'" onclick="setLook('+i+')">'+s+'</button>').join('')+'</div>'+
+ '<div class=garden style="--glow:'+inks[look]+'">'+illustration(look,Math.floor(xp/10))+'<div class=level><div class=row><b>Lv. '+lv+'　'+looks[look]+'</b><span>累计 '+total+' 天</span></div><div class=segments>'+Array.from({length:7},(_,i)=>'<i style="background:linear-gradient(to right,var(--glow) '+Math.max(0,Math.min(100,(part-10*i)*10))+'%,#383e49 0)"></i>').join('')+'</div><small>'+text+'</small></div></div>'+
+ bonusPanel(r)+'<div class="row records">'+[[streak,'当前连续'],[best,'最长连续'],[active,'近 7 天']].map(([v,t])=>'<div><b>'+v+' <small>天</small></b><small>'+t+'</small></div>').join('')+'</div>'+
+ '<article class=recent><div class=row><b>近 7 天得分</b><button class=active onclick="openDay(today)">查看月历 ›</button></div><div class=week>'+week.map(k=>'<button onclick="openDay(\''+k+'\')" aria-label="'+k+(days.has(k)?' 已打卡':' 未打卡')+'"><small>'+(k===today?'今天':'周'+'日一二三四五六'[new Date(k+'T12:00:00').getDay()])+'</small><span class="'+(days.has(k)?'hit':'')+'">'+(r.scores[k]||0)+'</span></button>').join('')+'</div></article>'+
+ '<button class="full go" onclick="openDay(today)">'+(days.has(today)?'✓ 今天已打卡 · 查看记录':'去完成今天的打卡')+'</button>'+
+ '<p>总经验 '+xp+' XP ＝ 每日得分 '+r.base+' ＋ 连签奖励 '+r.gifts+'。每 70 XP 升一级。</p><details><summary>计分说明</summary><p>有计划时，按已完成比例乘 10 四舍五入。有打卡或练习至少 1 分，未全部完成最多 9 分。无计划时，每次计时练习、乐理答对一题、英语跟读或保存录音各 2 分。每天最多 10 分。</p><p>每连续 7 天为一轮，第 3 天额外 +5 XP，第 7 天额外 +15 XP。断签只重置连续天数。按凌晨 4 点换日，修改计划、补签和撤销会重新计算得分与奖励。</p></details>'
+
+}
+
+function render(n=page){
+ if(session)return
+ closeAudio()
+
+document.body.dataset.cat=n<6?n:0
+
+clearInterval(timer);page=n;let date=new Date();date.setHours(date.getHours()-4);today=date.toLocaleDateString('sv-SE');day=n===0&&selected?selected:today;d=db.days[day]??={tasks:[],done:[],count:[0,0,0,0,0,0]}
+let info=[d.done.length+' / '+d.tasks.length+' 项完成',d.count[1]+' 次练习',d.count[2]+' 题答对',d.count[3]+' 次跟读',d.count[4]+' 组完成',db.songs.length+' 首歌曲']
+$('header').innerHTML=n==6?'<b class=brand><i>'+icon(1)+'</i>熊仔 Studio</b><small>'+date.toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'short'})+'</small>':'<button onclick="render(6)">'+icon(8)+'</button><b>'+(names[n]||(n===8?'我的成长':'日历打卡'))+'</b>'
+if(n<6)$('header').innerHTML+='<button class=noteBtn onclick="notebook('+n+')">✎ 备注</button>'
+$('header').innerHTML+='<button id=mode title="切换外观：自动、白天、夜间" onclick="switchMode()"></button>'
+theme()
+$('nav').innerHTML=[6,5,7].map((v,j)=>'<button class="'+(v==n?'active':'')+'" onclick="render('+v+')">'+icon(v==7?0:v)+['首页','歌手助手','日历'][j]+'</button>').join('')
+app.innerHTML='<main></main>';let m=$('main')
+if(n==6){selected='';app.innerHTML='<section><canvas width=700 height=420></canvas><small>今日计划　·　'+info[0]+'</small><h1>找到你的节奏</h1><small id=growthHint></small><button class=growthTap aria-label="查看我的成长" onclick="render(8)"></button><br><button onclick="render(1)">▶　开始练声</button></section><button class="full row" onclick="importWeek()">导入周计划 <span class=active>＋</span></button><button class="full row" onclick="backupCenter()">备份与恢复 <span class=active>⇅</span></button><h2>我的空间</h2><div class=grid>'+names.map((a,j)=>'<button class=tile data-cat="'+j+'" onclick="render('+j+')"><div class=row><i>'+icon(j)+'</i><small>↗</small></div><b>'+a+'</b><small>'+info[j]+'</small></button>').join('')+'</div>';let c=$('canvas').getContext('2d');for(let j=0;j<55;j++){c.beginPath();for(let x=0;x<701;x+=2)c.lineTo(x,215+Math.pow(x/700,.8)*(165*Math.sin(x/85+j/19)+j*2-54));c.strokeStyle='rgba(24,78,43,'+xOpacity(j)+')';c.lineWidth=2;c.stroke()}home();coverStats();return}
+m.innerHTML='<p>'+(info[n]||'按练习日汇总 · 凌晨 4 点换日')+'</p>'
+if(n==0)m.innerHTML='<div class=row><input aria-label="计划日期" type=date value="'+day+'" onchange="selected=this.value;render()"><button class=go onclick="importWeek()">导入周计划</button></div><p>'+info[0]+'　<button onclick="selected=today;render()">回到今天</button></p><article>'+d.tasks.map((a,j)=>'<div class="row line '+(d.done.includes(a)?'checked':'')+'" data-cat="'+taskInfo(a).id+'"><button onclick="toggle('+j+')" class="'+(d.done.includes(a)?'active':'')+'">'+taskLabel(a,d.done.includes(a))+'</button><button aria-label="删除" onclick="removeTask('+j+')">×</button></div>').join('')+'<form class=row onsubmit="event.preventDefault();addTask()"><input maxlength=50 placeholder="添加计划"><button class=go>＋</button></form></article><p>每天凌晨 4 点开启新计划，方便跨夜演出。</p>'
+if(n>=1&&n<=4)study(n)
+if(n==5){songs();$('main').insertAdjacentHTML('afterbegin','<button class="row full recordLink" onclick="studio()">'+icon(5)+' 练声录音与回听 <span>›</span></button>')}
+if(n===1)$('main').insertAdjacentHTML('beforeend','<button class="full recordLink" onclick="studio()">🎙️ 进入练声录音</button>')
+if(n==7)calendar(selected||today)
+if(n===8)growth()
+}
+function shifted(k,delta,month=0){
+ let date=new Date(k+'T12:00:00')
+ if(month)date.setMonth(date.getMonth()+month,1)
+ date.setDate(date.getDate()+delta)
+ return date.toLocaleDateString('sv-SE')
+}
+function calendar(k){
+ selected=k
+ let month=k.slice(0,7),first=month+'-01',next=shifted(first,0,1)
+ let grid='',hits=0,planned=0
+ for(let x of '一二三四五六日')grid+='<small>'+x+'</small>'
+ grid+='<span></span>'.repeat((new Date(first+'T12:00:00').getDay()+6)%7)
+ for(let key=first;key<next;key=shifted(key,1)){
+  let a=db.days[key],done=takes.some(v=>v[0]===key)||a&&(a.done.length||a.count.some(Boolean)),todo=a&&a.tasks.length>a.done.length
+  if(done)hits++
+  if(todo)planned++
+  grid+='<button class="date '+(key==today?'now ':'')+(key==k?'pick':'')+'" aria-label="'+key+(done?' 已打卡':'')+(todo?' 有待办':'')+'" onclick="calendar(\''+key+'\')">'+Number(key.slice(-2))+'<div>'+(done?'<em></em>':'')+(todo?'<em class=pending></em>':'')+'</div></button>'
+ }
+ let quick=['昨天','今天','明天'].map((label,i)=>{let key=shifted(today,i-1);return '<button class="'+(key==k?'go':'')+'" onclick="calendar(\''+key+'\')">'+label+'</button>'}).join('')
+ let a=db.days[k]||{tasks:[],done:[],count:[]},stats=a.count.map((v,i)=>v?['','练声 ','乐理答对 ','英语跟读 ','体态训练 '][i]+v+['',' 次',' 题',' 次',' 组'][i]:'').filter(Boolean)
+ let rating=rewards()
+ let clips=takes.filter(v=>v[0]===k)
+ let tasks=a.tasks.map((task,i)=>{let checked=a.done.includes(task);return '<button data-cat="'+taskInfo(task).id+'" class="entry '+(checked?'checked':'')+'" onclick="markDay('+i+')" '+(k>today?'disabled':'')+'>'+taskLabel(task,checked)+'</button>'}).join('')
+ $('main').innerHTML='<div class="row quick">'+quick+'</div><article class=month><div class=row><button aria-label="上个月" onclick="calendar(\''+shifted(first,0,-1)+'\')">‹</button><b>'+month.slice(0,4)+' 年 '+Number(month.slice(5))+' 月</b><button aria-label="下个月" onclick="calendar(\''+next+'\')">›</button></div><div class=dates>'+grid+'</div><small><em></em> 已打卡 '+hits+' 天　　 <em class=pending></em> 有待办 '+planned+' 天</small></article><div class=row><b>'+Number(k.slice(5,7))+' 月 '+Number(k.slice(8))+' 日 · 周'+'日一二三四五六'[new Date(k+'T12:00:00').getDay()]+'</b><button class=active onclick="render(0)">管理计划 ＋</button></div><p>'+(k<=today?'得分 '+(rating.scores[k]||0)+'/10　'+(rating.bonus[k]?'🎁 +'+rating.bonus[k]+' XP　':''):'')+(a.tasks.length?'完成 '+a.done.length+' / '+a.tasks.length+' 项　':'')+'</p><div class=stats>'+stats.map(chip).join('')+'</div>'+(clips.length?'<button class="full recordLink" id=listenDay>🎙️ 回听当天录音 · '+clips.length+' 条</button>':'')+tasks+(!clips.length&&!tasks&&!stats.length?'<p>'+(k<today?'当天没有打卡记录':'当天还没有安排')+'</p>':'')+'<small>凌晨 4 点换日 · 记录仅保存在当前浏览器</small>'
+ if(clips.length)$('#listenDay').onclick=()=>studio(k)
+}
+function markDay(i){
+ let a=db.days[selected],v=a.tasks[i]
+ a.done=a.done.includes(v)?a.done.filter(x=>x!==v):a.done.concat(v)
+ save();calendar(selected)
+}
+function importWeek(){
+render(0)
+$('main').innerHTML='<h2>导入周计划</h2><p>粘贴整段计划，每行写日期和训练内容。用分号分隔同一天的多项任务。预览时自动配色并添加表情，也可以保留你自己的表情。</p><textarea placeholder="2026-12-21 🎤 轻声哼鸣 5 分钟；🔤 英语跟读 10 分钟"></textarea><div class=row><button onclick="sample()">填入本周示例</button><button class=go onclick="parseWeek()">预览安排</button></div><div id=result></div>'
+$('textarea').oninput=()=>$('#result').innerHTML=''
+}
+function sample(){let t=new Date(today+'T12:00:00');t.setDate(t.getDate()-(t.getDay()+6)%7);$('textarea').value=['轻声哼鸣 5 分钟；英语跟读 10 分钟','音程练习 10 题','靠墙站立 1 分钟','练声 5 分钟；整理歌单','英语跟读 10 分钟','复习本周曲目','休息与复盘'].map((v,i)=>{let k=t.toLocaleDateString('sv-SE');t.setDate(t.getDate()+1);return k+' '+v.split('；').map(item=>taskInfo(item).emoji+' '+item).join('；')}).join('\n');$('#result').innerHTML=''}
+function parseWeek(){
+let result=$('#result'),k='',items={},dupes=0,errors=[]
+for(let raw of $('textarea').value.split('\n')){
+let line=raw.trim().replace(/^[-*•]+\s*/,'');if(!line)continue
+line=line.replace(/^📅\s*/,'');let match=line.match(/^(\d{4}-\d{2}-\d{2})(.*)$/)
+if(match){k=match[1];if(new Date(k+'T12:00:00').toLocaleDateString('sv-SE')!==k){errors.push(line);k='';continue}line=match[2].replace(/^\s*(星期[一二三四五六日天]|周[一二三四五六日天])?\s*[:：|]?/,'').trim();items[k]??=[]}
+if(!k){errors.push(line);continue}
+for(let a of line.split(/[;；]/).map(x=>x.trim()).filter(Boolean)){if(items[k].some(b=>sameTask(a,b))||db.days[k]?.tasks.some(b=>sameTask(a,b)))dupes++;else items[k].push(a)}
+}
+if(errors.length){result.textContent='请检查日期或删除多余文字：'+errors.join('、');return}
+let list=Object.keys(items).sort().filter(k=>items[k].length),total=list.reduce((a,k)=>a+items[k].length,0)
+result.innerHTML='<p>新增 '+total+' 项 · 跳过重复 '+dupes+' 项 · 保留已有计划</p>'+list.map(k=>'<article><b>'+k+' · 周'+'日一二三四五六'[new Date(k+'T12:00:00').getDay()]+'</b>'+items[k].map(chip).join('')+'</article>').join('')
+if(!total)return
+let b=document.createElement('button');b.className='go full';b.textContent='确认添加 '+total+' 项';result.append(b)
+b.onclick=()=>{for(let key of list){let a=db.days[key]??={tasks:[],done:[],count:[0,0,0,0,0,0]};a.tasks.push(...items[key])}save();selected=list.includes(today)?today:list[0];render(7);$('main').insertAdjacentHTML('afterbegin','<p class=active>已添加 '+list.length+' 天，共 '+total+' 项。切换日期查看。</p>')}
+}
+function xOpacity(j){return .18+j/145}
+function toggle(j){if(day>today)return alert("未来的计划到当天再打卡");let a=d.tasks[j];d.done=d.done.includes(a)?d.done.filter(x=>x!=a):d.done.concat(a);save();render()}
+function removeTask(j){let a=d.tasks.splice(j,1)[0];d.done=d.done.filter(x=>x!=a);save();render()}
+function addTask(){let a=$('input').value.trim();if(!a)return;if(d.tasks.some(b=>sameTask(a,b)))return alert('已有这项计划');d.tasks.push(a);save();render()}
+function log(n){d.count[n]++;let a=({1:'练声',3:'复习英语'})[n];if(d.tasks.includes(a)&&!d.done.includes(a))d.done.push(a);save()}
+function tone(f){ctx??=new AudioContext();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.value=.17;g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.85);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.9)}
+function clock(n,a,j){let voice=n==1,sec=+a[2]||60,running=false,end
+$('main').innerHTML+='<article class=center><h2>'+a[0]+'</h2><p>'+a[1]+'</p><div class=big></div><button class=go id=start>开始计时</button> <button onclick="render()">重置</button></article>'+(voice?'<h2>参考音</h2><div class=row>'+['C3','D3','E3','F3','G3'].map((a,j)=>'<button onclick="tone('+[130.81,146.83,164.81,174.61,196][j]+')">'+a+'</button>').join('')+'</div>':'')+'<p>离开页面会停止计时，倒计时结束自动记录。</p>'
+let display=()=>$('.big').textContent=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');display()
+$('#start').onclick=function(){running=!running;this.textContent=running?'暂停':'继续';if(!running)return clearInterval(timer);end=Date.now()+sec*1000;timer=setInterval(()=>{sec=Math.max(0,Math.ceil((end-Date.now())/1000));display();if(!sec){clearInterval(timer);log(n);finish(n,j,true);status90(n,j);this.textContent='已记录 · 再来一次';this.onclick=()=>render();$('#start').title='今天已完成 '+d.count[n]+' 次'}},200)}}
+function quiz(){let a=Math.floor(Math.random()*6),b=a+1+Math.floor(Math.random()*(7-a)),notes='CDEFGABC',t=[0,2,4,5,7,9,11,12],answer=t[b]-t[a]
+$('main').innerHTML='<article class=center><small>音程练习 · 今日答对 '+d.count[2]+' 题</small><div class=big>'+notes[a]+'4 → '+notes[b]+(b==7?5:4)+'</div>向上相隔几个半音？<form onsubmit="event.preventDefault();check()"><input type=number min=1 max=12 required placeholder="1 到 12"><button class="go full">提交答案</button></form></article><p>相邻白键中，E 到 F、B 到 C 相隔 1 个半音，其他相隔 2 个。</p>'
+window.check=()=>{let ok=+$('input').value==answer;if(ok)log(2);$('form').innerHTML='<h2>'+(ok?'答对了':'再试一题')+' · '+answer+' 个半音</h2>'+t.slice(a+1,b+1).map((v,j)=>v-t[a+j]).join(' + ')+' = '+answer+'<button type=button class="full go" onclick="quiz()">下一题</button>'}}
+const units=[null,[["轻声哼鸣","选舒适音，闭唇哼两拍，休息两拍。间歇练习，自然换气。","300"],["唇颤音","双唇放松，先吹出短颤音，再轻轻带声。做三次后休息。","60"],["哼到开口","同一个音上从 m 过渡到 ma，保持音量不变。录两次对比。","90"],["三音回转","依次听 C3 D3 E3，再用 wu 唱 1 2 3 2 1，可换到舒服的调。","120"],["句尾稳定","选一句歌词，末字延长两拍。回听末音有没有突然掉低。","90"],["换气标记","给两句歌词画换气线，先按节奏朗读，再照原位置轻唱。","120"],["轻声滑音","用 ng 在舒适的小音域上下滑动，三次一组。听连接处是否平顺。","60"],["跳进落点","听 C3 和 G3，先默想高音再轻唱，回到起音核对。可移调。","90"],["咬字节奏","选四个字，用同一音高唱四拍，再换回旋律，保持字头清晰。","90"],["弱起进入","拍四拍，在第四拍后半拍唱一个 da，下一拍落在长音上。","90"],["音量层次","同一句分别用轻声和说话音量唱，比较歌词清晰度。","120"],["真假声对比","在舒服的重叠音区，用轻假声和说话般的声音各唱一次 oo，不追高。","60"],["副歌拆句","取副歌最难的两小节，放慢节奏，用 nu 唱顺再加歌词。","150"],["舞台复盘","录一段主歌和副歌。回听后只选一个位置改进，再录一次比较。","180"]],[["自然半音","白键中 E–F、B–C 相邻。B4 到 C5 有几个半音？","1","跨组仍相邻"],["全音","一个全音等于两个半音。D4 到 E4 有几个半音？","2","D → D♯ → E"],["跨组音程","从 A4 上行到 C5 有几个半音？","3","A 到 B 为 2，B 到 C 为 1"],["大三度","C 到 E 是大三度。D 到 F♯ 有几个半音？","4","两个全音"],["小三度","小三度比大三度少一个半音。E 到 G 有几个半音？","3","E 到 F 为 1，再加 2"],["纯四度","从 C4 到 F4 有几个半音？","5","2 + 2 + 1"],["纯五度","从 C4 到 G4 有几个半音？","7","纯四度再加一个全音"],["八度","A3 到 A5 一共有几个半音？","24","两个八度，每个 12"],["伴奏降调","原唱最高音 A4，降到 F♯4 需要降几个半音？","3","A → G♯ → G → F♯"],["大调音阶","大调遵循全全半全全全半。主音到第六级有几个半音？","9","2 + 2 + 1 + 2 + 2"],["大三和弦","C E G 由大三度叠小三度构成。E 到 G 有几个半音？","3","7 减去 4"],["小三和弦","把 C E G 改成 C E♭ G，中间音降低几个半音？","1","大三度变为小三度"],["八分音符","4/4 拍中四分音符占一拍，一小节能放几个八分音符？","8","每拍两个"],["附点节奏","附点增加原时值的一半。附点四分音符等于几个八分音符？","3","原来两个，再加一个"]],null,[["靠墙站立","背靠墙，双脚稍离墙，目视前方。保持自然腰弧，头不用硬贴墙。"],["轻收下巴","坐直，视线水平，下巴轻轻向后平移，停两秒放松，重复五次。"],["肩部绕环","肩膀缓慢向后绕五圈，再向前五圈，头保持居中。"],["靠墙天使","背靠墙，手臂呈 W，缓慢上滑再落回，做五次。避免挺腰。"],["胸椎转动","坐稳，双臂交叉胸前，骨盆朝前，上身左右轻转各四次。"],["肩胛前伸","双手扶墙，肘微松，轻推墙让肩胛分开，再回到原位，做六次。"],["站姿重心","双脚与髋同宽，重心慢慢左右转移，每次回到双脚均匀受力。"],["墙面俯卧撑","双手扶稳墙面，身体保持直线，屈肘靠近再推回，慢做六次。"],["侧腰伸展","一手举起，向对侧轻倾，保持两次呼吸，左右交替两轮。"],["坐姿抬膝","坐在稳固椅子上，交替抬脚离地，躯干不侧倾，每侧五次。"],["髋部折叠","双手放髋，膝微屈，臀部轻向后移再站直，重复六次。"],["缓慢提踵","扶稳椅背，双脚跟同时抬起，两拍上两拍下，做八次。"],["持麦姿势","模拟持麦，肩自然下沉，左右换手各说一句开场白，观察头是否歪斜。"],["走位定点","向左右各走两步，停稳后目视前方说一句话。录像检查停下时肩线。"]]]
+units[1].push(['整段串联','选八小节，标记换气点和重音，唱完回听，写下一处要保留的优点。',150])
+units[4].push(['舞台定格','向前走两步停稳，保持视线水平，模拟谢幕。重复三次。'])
+const vocab=[["sing","sɪŋ","唱歌","ng→ŋ"],["ring","rɪŋ","铃响","ng→ŋ"],["song","sɒŋ","歌曲","ng→ŋ"],["show","ʃəʊ","演出","sh→ʃ"],["shine","ʃaɪn","闪耀","sh→ʃ"],["shout","ʃaʊt","呼喊","sh→ʃ"],["stage","steɪdʒ","舞台","a…e→eɪ"],["name","neɪm","名字","a…e→eɪ"],["late","leɪt","迟到","a…e→eɪ"],["beat","biːt","节拍","ea→iː"],["seat","siːt","座位","ea→iː"],["dream","driːm","梦想","ea→iː"],["voice","vɔɪs","声音","oi→ɔɪ"],["noise","nɔɪz","噪声","oi→ɔɪ"],["join","dʒɔɪn","加入","oi→ɔɪ"],["light","laɪt","灯光","igh→aɪ"],["night","naɪt","夜晚","igh→aɪ"],["bright","braɪt","明亮","igh→aɪ"],["sound","saʊnd","声音","ou或ow→aʊ"],["loud","laʊd","响亮","ou或ow→aʊ"],["crowd","kraʊd","人群","ou或ow→aʊ"],["tune","tjuːn","曲调","长元音→uː"],["blue","bluː","蓝色","长元音→uː"],["moon","muːn","月亮","长元音→uː"],["hit","hɪt","击打","i→ɪ"],["sit","sɪt","坐下","i→ɪ"],["lip","lɪp","嘴唇","i→ɪ"],["band","bænd","乐队","a→æ"],["clap","klæp","拍手","a→æ"],["stand","stænd","站立","a→æ"],["check","tʃek","检查","ch→tʃ"],["chest","tʃest","胸口","ch→tʃ"],["change","tʃeɪndʒ","改变","ch→tʃ"],["thank","θæŋk","感谢","th→θ"],["think","θɪŋk","思考","th→θ"],["breath","breθ","呼吸名词","th→θ"],["this","ðɪs","这个","th→ð"],["that","ðæt","那个","th→ð"],["they","ðeɪ","他们","th→ð"],["note","nəʊt","音符","o…e→əʊ"],["home","həʊm","家","o…e→əʊ"],["tone","təʊn","音色","o…e→əʊ"]]
+const extra=`king kɪŋ 国王 long lɒŋ 长的 strong strɒŋ 强壮
+ship ʃɪp 船 shop ʃɒp 商店 share ʃeə 分享
+make meɪk 制作 take teɪk 拿 wave weɪv 挥手
+team tiːm 团队 speak spiːk 说 clean kliːn 干净
+coin kɔɪn 硬币 choice tʃɔɪs 选择 point pɔɪnt 指向
+high haɪ 高的 right raɪt 右边 sight saɪt 视线
+out aʊt 外面 down daʊn 向下 town taʊn 城镇
+room ruːm 房间 move muːv 移动 food fuːd 食物
+pitch pɪtʃ 音高 kick kɪk 踢 spin spɪn 旋转
+hand hænd 手 track træk 音轨 back bæk 后面
+chair tʃeə 椅子 cheer tʃɪə 欢呼 choose tʃuːz 选择
+thin θɪn 瘦的 three θriː 三 mouth maʊθ 嘴
+then ðen 然后 these ðiːz 这些 those ðəʊz 那些
+hope həʊp 希望 close kləʊz 关闭 rope rəʊp 绳子
+rain reɪn 雨 train treɪn 火车 wait weɪt 等待 day deɪ 白天 play pleɪ 演奏 stay steɪ 留下`.split('\n').map(l=>l.split(' '))
+const levels=['找准基础','稳定重复','节奏控制','对比辨听','舞台应用','独立复盘']
+const focus={1:['慢速试一次，确定舒服的起音。','同样的片段做两遍，中间休息，比较起音。','先打四拍再进入，检查最后一拍是否拖慢。','录两版，只改变一个细节，盲听选更清楚的一版。','模拟持麦，把技巧放进常唱歌曲的一句。','不听原唱先录，再对照原曲找出一处偏差并重录。'],4:['先做小幅度版本，观察左右是否均衡。','每次回到相同起点，不追求幅度。','默数四拍完成一次往返，保持呼吸自然。','分别从正面和侧面观察，比较肩线与重心。','完成后模拟持麦报歌名，检查是否又耸肩。','先不看镜子做，再用录像检查，记下一项改善。']}
+const bank=Array.from({length:5},()=>[])
+for(let k=0;k<6;k++)for(let i=0;i<15;i++){
+for(let n of [1,4]){let [t,x,s]=units[n][i];bank[n].push([t,x+' '+focus[n][k],s||60])}
+let w=i<14&&k<3?vocab[i*3+k]:[...extra[i].slice((i===14?k:k-3)*3,(i===14?k:k-3)*3+3),i===14?'ai / ay → eɪ':vocab[3*i][3]]
+bank[3].push(w)
+let notes='C C♯ D D♯ E F F♯ G G♯ A A♯ B'.split(' '),p=(i*5+k)%12,q=1+(i*7+k)%12,note=x=>notes[x%12]+(3+Math.floor(x/12)),r=i%5+1
+let a=[
+['上行半音',note(p)+' → '+note(p+q)+' 相隔几个半音？',q,'相邻琴键算一步。'+Array.from({length:q+1},(_,j)=>note(p+j)).join(' → ')],
+['伴奏移调','原曲最高 '+note(p+q)+'，目标 '+note(p)+'。降几个半音？',q,'从高到低每次减 1。'+Array.from({length:q+1},(_,j)=>note(p+q-j)).join(' → ')],
+['节奏换算',r+' 小节 '+(3+i%3)+'/4 拍，全部用八分音符，需要几个？',r*(3+i%3)*2,'一拍两个，所以 '+r+' × '+(3+i%3)+' × 2'],
+['三和弦结构', ['大','小','减','增'][i%4]+'三和弦原位，求'+['根音到三音','三音到五音','根音到五音'][Math.floor(i/4)%3]+'的半音数。',[[4,3,7],[3,4,7],[3,3,6],[4,4,8]][i%4][Math.floor(i/4)%3],'从下往上叠加的半音数为 '+['4 + 3','3 + 4','3 + 3','4 + 4'][i%4]],
+['音阶级数','自然'+(i%2?'小':'大')+'调，从主音到第 '+(2+i%7)+' 级上行几个半音？',(i%2?[2,3,5,7,8,10,12]:[2,4,5,7,9,11,12])[i%7],'依次累加到目标音。'+(i%2?'全半全全半全全':'全全半全全全半')],
+['音域规划','最低 '+note(p)+'，最高 '+note(p+q+12)+'。整体降 '+r+' 个半音后，跨度还有几个半音？',q+12,'整体移调不改变跨度。一个八度加 '+q+' 个半音。']
+][k];bank[2].push(a)
+}
+const prog=db.study90??={start:today||'',done:{},wrong:{},level:0}
+let pick={},cycleDate='',daily=0
+function chooseLesson(n,j){pick[n]=j;render(n)}
+function finish(n,j,ok){
+let id=n+'-'+j
+if(ok){prog.done[id]=1;delete prog.wrong[id]}else prog.wrong[id]=(prog.wrong[id]||0)+1
+save()
+}
+function sayWord(){try{let u=new SpeechSynthesisUtterance(bank[3][idx][0]);u.lang='en-GB';u.rate=.8;speechSynthesis.speak(u)}catch{alert('浏览器无法朗读')}}
+function study(n){
+if(!prog.start){prog.start=today;save()}
+if(today!==cycleDate){cycleDate=today;pick={};daily=Math.min(89,Math.max(0,(Date.parse(today)-Date.parse(prog.start))/86400000))}
+let j=pick[n]??Math.min(daily,prog.level*15+14),k=Math.floor(j/15),a=bank[n][j],m=$('main'),id=n+'-'+j
+if(n===1||n===4){clock(n,a,j);m.insertAdjacentHTML('beforeend','<p>可间歇休息，不适就停。换课会结束计时。</p><button id=weak>标记需要加强</button>');$('#weak').onclick=()=>{finish(n,j,false);render(n)}}
+else{
+idx=j
+m.innerHTML='<article class=center>'+(n===2?'<h2>'+a[0]+'</h2><p>'+a[1]+'</p>':'<h2>'+a[0]+'</h2><button onclick="sayWord()">▶ 听发音</button><details><summary>试读后查看音标和词义</summary>/'+a[1]+'/ · '+a[2]+'<p>'+a[3]+'</p></details><p>跟读后，凭记忆拼写刚才的词。</p>')+'<form id=solve><input required autocomplete=off autocapitalize=off placeholder="'+(n===2?'输入数字':'输入英文')+'" '+(n===2?'type=number min=0':'')+'><button class="go full">检查答案</button></form></article>'+(n===2?'<button class=full onclick="quiz()">随机音程挑战</button>':'')
+$('#solve').onsubmit=e=>{e.preventDefault();let v=$('#solve input').value.trim().toLowerCase(),ok=v===String(n===2?a[2]:a[0]);finish(n,j,ok);if(ok)log(n);$('#solve').innerHTML=(ok?'答对了':'已加入强化 · 正解为 '+(n===2?a[2]:a[0]))+'<p>'+a[3]+'</p><button type=button onclick="render()">再练一次</button>';status90(n,j)}
+}
+m.insertAdjacentHTML('afterbegin','<article><b>第 '+(j+1)+' 天 · '+levels[k]+'</b><p id=progress90></p><select aria-label="课程目录" style="width:100%;font-size:16px;border-radius:12px;padding:10px" onchange="chooseLesson('+n+',+this.value)">'+bank[n].map((b,i)=>'<option '+(i===j?'selected ':'')+'value="'+i+'">'+(i+1)+' '+b[0]+(i===daily?' ★ 今日':'')+(prog.done[n+'-'+i]?' ✓':'')+(i>=15*(prog.level+1)?' · 预习':'')+'</option>').join('')+'</select><button onclick="chooseLesson('+n+','+daily+')">今日课程</button> <button onclick="review90()">薄弱项</button></article>')
+m.insertAdjacentHTML('beforeend',(j<89?'<button class=full onclick="chooseLesson('+n+','+(j+1)+')">下一课 →</button>':'')+'<button class="go full" onclick="exam90()">阶段测验 · '+(prog.level===6?'已通关':levels[prog.level])+'</button><p>每 15 天一阶段。测验通过后解锁下一阶段推荐，所有课程均可提前学习。</p>')
+status90(n,j)
+}
+function status90(n,j){$('#progress90').textContent='本科已完成 '+Object.keys(prog.done).filter(x=>x.startsWith(n+'-')).length+' / 90 · '+(prog.wrong[n+'-'+j]?'待加强':prog.done[n+'-'+j]?'已完成':'待练习')}
+function review90(){
+clearInterval(timer)
+let ids=Object.keys(prog.wrong).sort((a,b)=>prog.wrong[b]-prog.wrong[a])
+$('main').innerHTML='<h2>薄弱项 · '+ids.length+'</h2><p>优先复习反复出错的内容，完成后自动移出。</p>'+ids.map(id=>{let [n,j]=id.split('-').map(Number);return '<button class=full onclick="chooseLesson('+n+','+j+')">'+names[n]+' '+(j+1)+' · '+bank[n][j][0]+' × '+prog.wrong[id]+'</button>'}).join('')+'<button onclick="render()">返回</button>'
+}
+function exam90(){
+clearInterval(timer)
+let k=Math.min(prog.level,5),qs=[]
+for(let n of [2,3]){let pool=Array.from({length:15},(_,i)=>15*k+i);for(let t=0;t<4;t++)qs.push([n,pool.splice(Math.floor(Math.random()*pool.length),1)[0]])}
+$('main').innerHTML='<h2>'+levels[k]+' · 阶段测验</h2><p>乐理与英语每科至少答对 3 题。声乐和体态请分别完成一次本阶段计时练习。</p><form id=test90>'+qs.map(([n,j],i)=>'<article>'+(i+1)+' · '+(n===2?bank[n][j][1]:'根据音标和意思拼写 /'+bank[n][j][1]+'/ '+bank[n][j][2])+'<input required autocomplete=off autocapitalize=off></article>').join('')+'<button class="go full">交卷</button></form>'
+$('#test90').onsubmit=e=>{
+e.preventDefault();let score=[0,0,0,0],feedback=''
+qs.forEach(([n,j],i)=>{let a=bank[n][j],ans=n===2?a[2]:a[0],ok=e.target.elements[i].value.trim().toLowerCase()===String(ans);finish(n,j,ok);if(ok)score[n]++;else feedback+='<p>第 '+(i+1)+' 题 · '+ans+' · '+a[3]+'</p>'})
+let missing=[1,4].filter(n=>!bank[n].slice(k*15,k*15+15).some((_,i)=>prog.done[n+'-'+(k*15+i)]))
+let pass=!missing.length&&score[2]>=3&&score[3]>=3
+if(pass){prog.level=k+1;save()}
+$('main').innerHTML='<h2>'+(pass?(prog.level===6?'全部通关':'下一阶段已解锁'):'继续加强')+'</h2>乐理 '+score[2]+'/4 · 英语 '+score[3]+'/4'+missing.map(n=>'<button class=full onclick="chooseLesson('+n+','+k*15+')">补练 '+names[n]+'</button>').join('')+feedback+'<button onclick="review90()">复习薄弱项</button><button onclick="render()">返回课堂</button>'
+}
+}
+function songs(){$('main').innerHTML+='<button class="go full" onclick="edit()">＋ 添加歌曲</button>'+db.songs.map((a,j)=>'<div class="row line"><button onclick="play('+j+')">'+esc(a.title)+'　<small>'+esc(a.key)+'</small></button><button onclick="edit('+j+')">编辑</button></div>').join('')+'<p>点击歌名进入滚动提词。</p>'}
+function edit(j){let a=db.songs[j]||{title:'',key:'',text:''};$('main').innerHTML='<form><input required placeholder="歌名"><input placeholder="调性，例如 G"><textarea placeholder="粘贴歌词或舞台提示"></textarea><button class="go full">保存</button><button type=button class=full onclick="render()">取消</button></form>';let f=$('form');[f[0].value,f[1].value,f[2].value]=[a.title,a.key,a.text];f.onsubmit=e=>{e.preventDefault();db.songs[j??db.songs.length]={title:f[0].value,key:f[1].value,text:f[2].value};save();render()};if(j!=null){let b=document.createElement('button');b.textContent='删除歌曲';b.onclick=()=>{if(confirm('删除这首歌？')){db.songs.splice(j,1);save();render()}};$('main').append(b)}}
+function play(j){let a=db.songs[j];$('main').innerHTML='<h2>'+esc(a.title)+' · '+esc(a.key)+'</h2><div class=row><button id=roll class=go>滚动</button><input aria-label="速度" type=range min=5 max=90 value=30><button onclick="render()">歌单</button></div><pre>'+esc(a.text||'请在编辑里添加歌词')+'</pre>';let r=$('#roll'),p=$('pre'),on=false;r.onclick=()=>{on=!on;r.textContent=on?'暂停':'滚动';if(!on)return clearInterval(timer);if(p.scrollTop+p.clientHeight>=p.scrollHeight-1)p.scrollTop=0;let y=p.scrollTop;timer=setInterval(()=>{y+=+$('input').value/30;p.scrollTop=y;if(p.scrollTop+p.clientHeight>=p.scrollHeight-1)r.click()},1000/30)}}
+const noteKey=/^bearNote\.[0-5]\.\d{4}-\d\d-\d\d$/
+function verifyBackup(ok){if(!ok)throw Error('备份不完整或格式不支持，请重新选择原始备份。')}
+async function fingerprint(blob){
+let bytes=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+return Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,'0')).join('')
+}
+function snapshot(){
+return {data:db,notes:Object.fromEntries(Object.keys(localStorage).filter(k=>noteKey.test(k)).map(k=>[k,localStorage.getItem(k)])),prefs,mode,look}
+}
+async function packBear(){
+if(!voiceDB)throw Error('录音库尚未就绪，请刷新后重试。')
+let clips=[],parts=[]
+for(let key of await storeClip('getAllKeys')){
+let b=await storeClip('get',key)
+clips.push({key,type:b.type,size:b.size,hash:await fingerprint(b)});parts.push(b)
+}
+let meta=new Blob([JSON.stringify({...snapshot(),clips,created:new Date().toISOString()})])
+let header='BEAR01'+String(meta.size).padStart(10,'0')+await fingerprint(meta)
+return new Blob([header,meta,...parts],{type:'application/octet-stream'})
+}
+async function unpackBear(file){
+let h=await file.slice(0,80).text()
+verifyBackup(/^BEAR01\d{10}[a-f0-9]{64}$/.test(h))
+let off=80+Number(h.slice(6,16)),meta=file.slice(80,off)
+verifyBackup(off<=file.size&&off<32000000&&await fingerprint(meta)===h.slice(16))
+let x=JSON.parse(await meta.text()),obj=o=>o&&typeof o==='object'&&!Array.isArray(o),str=v=>typeof v==='string',num=v=>Number.isSafeInteger(v)&&v>=0,date=v=>str(v)&&/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().startsWith(v)
+verifyBackup(date(x.created.slice(0,10))&&Number.isFinite(Date.parse(x.created))&&obj(x.data.days)&&Array.isArray(x.data.songs)&&obj(x.notes)&&Array.isArray(x.clips))
+for(let [day,a] of Object.entries(x.data.days))verifyBackup(date(day)&&[a.tasks,a.done].every(v=>Array.isArray(v)&&v.every(str))&&Array.isArray(a.count)&&a.count.length===6&&a.count.every(num))
+for(let s of x.data.songs)verifyBackup([s.title,s.key,s.text].every(str))
+for(let [k,v] of Object.entries(x.notes))verifyBackup(noteKey.test(k)&&date(k.slice(-10))&&str(v))
+let p=x.data.study90
+verifyBackup((p.start===''||date(p.start))&&num(p.level)&&p.level<=6)
+for(let map of [p.done,p.wrong])verifyBackup(obj(map)&&Object.entries(map).every(([k,v])=>/^[1-4]-([0-9]|[1-8][0-9])$/.test(k)&&num(v)))
+let f=x.prefs
+verifyBackup(obj(f)&&(!f.name||str(f.name))&&(f.n==null||num(f.n)&&f.n<=5)&&(!f.photo||str(f.photo)&&/^data:image\/(png|jpeg|webp);base64,[a-zA-Z0-9+/=]+$/.test(f.photo))&&[x.mode,x.look].every(v=>num(v)&&v<=2))
+x.prefs={name:f.name||'',n:f.n||0,photo:f.photo||'',y:Math.min(100,Math.max(0,Number(f.y??50)||0))}
+for(let c of x.clips){
+let k=c.key
+verifyBackup(Array.isArray(k)&&k.length===4&&date(k[0])&&num(k[1])&&num(k[2])&&str(k[3])&&num(c.size)&&str(c.type)&&(!c.type||/^(audio|video)\//i.test(c.type)))
+c.blob=file.slice(off,off+c.size,c.type);off+=c.size
+verifyBackup(off<=file.size&&await fingerprint(c.blob)===c.hash)
+}
+verifyBackup(off===file.size);return x
+}
+function restoreValues(x){
+let next=JSON.parse(JSON.stringify(db)),values={}
+for(let [k,a] of Object.entries(x.data.days)){
+let b=next.days[k]
+if(!b){next.days[k]=a;continue}
+for(let key of ['tasks','done'])b[key]=Array.from(new Set([...b[key],...a[key]]))
+b.count=a.count.map((v,i)=>Math.max(v,b.count[i]||0))
+}
+let songId=s=>JSON.stringify([s.title,s.key,s.text]),seen=new Set(next.songs.map(songId))
+for(let s of x.data.songs)if(!seen.has(songId(s)))next.songs.push(s)
+let p=next.study90,q=x.data.study90
+p.start=[p.start,q.start].filter(Boolean).sort()[0]||''
+p.level=Math.max(p.level,q.level)
+for(let key of ['done','wrong'])for(let [id,v] of Object.entries(q[key]))p[key][id]=Math.max(p[key][id]||0,v)
+for(let [k,v] of Object.entries(x.notes)){let old=localStorage.getItem(k)||'';values[k]=!old?v:old.includes(v)?old:old+'\n\n—— 备份备注 ——\n'+v}
+for(let [k,v] of Object.entries({bearTheme:String(x.mode),bearLook:String(x.look),bearHome:JSON.stringify(x.prefs)}))if(localStorage.getItem(k)===null)values[k]=v
+values.bear1=JSON.stringify(next);return values
+}
+async function restoreBear(x){
+if(!voiceDB)throw Error('录音库尚未就绪，请稍后再试。')
+let existing=new Set((await storeClip('getAllKeys')).map(k=>JSON.stringify(k))),add=[]
+for(let c of x.clips){
+let id=JSON.stringify(c.key)
+if(existing.has(id)){let b=await storeClip('get',c.key);verifyBackup(b&&await fingerprint(b)===c.hash)}
+else add.push(c)
+}
+let values=restoreValues(x),before=[]
+try{
+for(let [k,v] of Object.entries(values)){let old=localStorage.getItem(k);if(old!==v){localStorage.setItem(k,v);before.push([k,old])}}
+if(add.length)await new Promise((resolve,reject)=>{
+let tx=voiceDB.transaction('clips','readwrite')
+tx.oncomplete=resolve;tx.onabort=()=>reject(Error('录音恢复失败，请检查可用空间。'))
+try{for(let c of add)tx.objectStore('clips').add(c.blob,c.key)}catch(e){tx.abort()}
+})
+}catch(e){for(let [k,v] of before.reverse())v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw e}
+}
+
+function backupCenter(){
+let box=document.createElement('dialog')
+box.innerHTML='<div class=row><b>备份与恢复</b><button id=bClose>关闭</button></div><p>更新前，把备份保存到「文件」或 iCloud 云盘。确认文件已保存，再更新 App。</p><small>包含计划、打卡、课程进度、错题、备注、歌单、录音和外观。备份未加密，请妥善保管。</small><button id=bSave class="full go">一键导出备份</button><button id=bLoad class=full>从文件恢复</button><input hidden type=file id=bFile style="display:none"><p role=status id=bMsg></p><div id=bActions></div>'
+document.body.append(box)
+let busy=false,url='',msg=$('#bMsg'),actions=$('#bActions'),input=$('#bFile')
+box.oncancel=e=>{if(busy)e.preventDefault()}
+box.onclose=()=>{box.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),60000)}
+$('#bClose').onclick=()=>box.close()
+function run(label,fn){return async()=>{
+busy=true;box.querySelectorAll('button').forEach(b=>b.disabled=true)
+actions.replaceChildren();msg.textContent=label
+try{await fn()}catch(e){msg.textContent=e.name==='QuotaExceededError'?'存储空间不足，请腾出空间后重试。':e.message||'操作失败，请重试。'}
+finally{busy=false;box.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}}
+$('#bSave').onclick=run('正在打包并校验录音…',async()=>{
+let blob=await packBear(),a=document.createElement('a')
+url=URL.createObjectURL(blob);a.href=url;a.download='BearStudio-'+new Date().toISOString().replace(/[:.]/g,'-')+'.bear'
+a.textContent='再次下载备份';a.style.color='inherit';actions.append(a)
+msg.textContent='备份已生成 · '+Math.ceil(blob.size/1024)+' KB。请在下载列表确认 .bear 文件已保存。'
+let file=new File([blob],a.download,{type:blob.type})
+if(navigator.canShare?.({files:[file]})){
+let share=document.createElement('button');share.className='full';share.textContent='分享或存储到「文件」'
+share.onclick=()=>navigator.share({files:[file]}).catch(()=>{});actions.append(share)
+}
+a.click()
+})
+$('#bLoad').onclick=()=>{input.value='';input.click()}
+input.onchange=run('正在检查文件完整性…',async()=>{
+if(!input.files.length){msg.textContent='未选择文件';return}
+let x=await unpackBear(input.files[0])
+msg.textContent=new Date(x.created).toLocaleString()+' · '+Object.keys(x.data.days).length+' 天记录 · '+Object.keys(x.data.study90.done).length+' 节已完成 · '+x.data.songs.length+' 首歌 · '+Object.keys(x.notes).length+' 条备注 · '+x.clips.length+' 段录音。合并保留本机记录，次数和等级取较高值，已有外观优先。'
+let ok=document.createElement('button');ok.className='go full';ok.textContent='确认合并恢复';actions.append(ok)
+ok.onclick=run('恢复中，请勿关闭页面…',async()=>{await restoreBear(x);alert('恢复成功，刷新后查看记录。');location.reload()})
+})
+box.showModal()
+}
+
+render()
+initVoice()
+</script></html>
+
