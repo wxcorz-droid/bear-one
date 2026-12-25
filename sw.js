@@ -1,4 +1,4 @@
-const prefix='bear-one-v', cacheName=prefix+'3'
+const prefix='bear-one-v', cacheName=prefix+'4'
 const assets=["./daily/index.html","./night/index.html","./night/app.js","./songs/index.html","./songs/app.js","./index.html","./shell.js","./design.css","./theme.js","./manifest.webmanifest","./icon.png"]
 self.oninstall=e=>{self.skipWaiting();e.waitUntil(caches.open(cacheName).then(c=>c.addAll(assets)))}
 self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(prefix)&&k!==cacheName).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))

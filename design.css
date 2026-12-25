@@ -60,3 +60,44 @@ html body :is(.tabbar-inner,body>nav) button{min-height:44px}
 
 @media(pointer:coarse){input:not([type=checkbox],[type=radio]),textarea,select{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* ---------- 首页版式（对齐预览版 Apple Music 风） ---------- */
+.greeting{margin:2px 0 20px;border-radius:24px}
+.greeting.cover-bg{padding:20px;color:#fff}
+.greeting.cover-bg small{color:#fff}
+.greet-top{align-items:center}
+.greeting .greet-top small{color:var(--music-accent);font-weight:700;letter-spacing:.05em;font-size:13px}
+html.light .greeting .greet-top small{color:var(--music-deep)}
+.greeting h1{font-size:40px;line-height:1.15;margin:4px 0 12px}
+.coverBtn{background:var(--control,#2c2c2e);border-radius:50%;width:36px;height:36px;padding:0;font-size:15px;flex:none}
+#growthHint{background:color-mix(in srgb,var(--music-accent) 16%,transparent);color:var(--music-accent);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:650}
+html.light #growthHint{color:var(--music-deep)}
+.sec-head{align-items:baseline;margin:22px 0 6px}
+.sec-head h2,.sec-title{font-size:22px;margin:0}
+.sec-title{margin:26px 0 12px}
+.editPlan{background:none;color:var(--music-accent);font-size:13px;font-weight:600;padding:6px 0}
+html.light .editPlan{color:var(--music-deep)}
+.today-list{display:flex;flex-direction:column}
+.song-row{display:flex;align-items:center;gap:13px;width:100%;text-align:left;background:none;border:none;border-radius:0;padding:11px 2px;border-bottom:1px solid #8882;cursor:pointer}
+.song-row:last-child{border-bottom:none}
+.song-cover{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:10px;font-size:24px;background:linear-gradient(145deg,color-mix(in srgb,var(--accent,var(--music-accent)) 55%,#000),color-mix(in srgb,var(--accent,var(--music-accent)) 85%,#fff2))}
+.song-meta{flex:1;min-width:0}
+.song-meta b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-meta small{display:block;color:#98989f;font-size:13px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.song-dur{color:#98989f;font-size:13px;font-variant-numeric:tabular-nums;flex:none}
+.song-row .check{display:grid;place-items:center;width:27px;height:27px;flex:none;border-radius:50%;border:1.8px solid #98989f;color:#fff;font-size:14px;font-weight:700}
+.song-row.checked .check{background:var(--music-accent);border-color:var(--music-accent)}
+.song-row.checked .song-meta b{color:#98989f;text-decoration:line-through}
+.space-grid{gap:14px}
+html body .space-tile{padding:0 0 13px!important;overflow:hidden;text-align:left;background:var(--panel,#1c1c1e)!important;border-radius:18px}
+.space-cover{display:flex;align-items:flex-end;height:104px;padding:13px;color:#fff}
+.space-cover svg{width:34px;height:34px}
+.space-tile b{display:block;margin:11px 14px 2px;font-size:16px;color:inherit}
+.space-tile small{display:block;margin:0 14px;color:#98989f;font-size:13px}
+@media(min-width:690px){.space-cover{height:124px}.greeting h1{font-size:46px}}
+/* 首页四格毛玻璃标签栏 */
+html body>nav.homebar{display:flex;justify-content:space-around;align-items:stretch;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+nav.homebar a,nav.homebar button{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;background:none;border:none;text-decoration:none;color:#98989f;font-size:11px;font-weight:600;padding:4px 0;min-height:48px;justify-content:center}
+nav.homebar svg{width:24px;height:24px;display:block}
+nav.homebar a.active{color:var(--music-accent)}
+html.light nav.homebar a.active{color:var(--music-deep)}
