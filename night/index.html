@@ -4228,17 +4228,17 @@ html[data-tone] body.lobby{background:var(--night);margin-top:clamp(32px,8vh,90p
 .lobby a{background:var(--panel)}.lobby a:hover{outline:1px solid var(--hi);background:var(--panel)}
 .lobby small,.lobby i{color:var(--hi)}
 .lobby studio-colors{margin-top:28px}
-</style><link rel="stylesheet" href="../design.css"><script src="../theme.js"></script>
+</style><link rel="stylesheet" href="../design.css">
 <script>
 (()=>{
 const colors=[
-['Music 红','0a0a0c','1c1c1e','fa2d48','ff6482','c81e3a','fff2f4'],
-['雾蓝','0b0e12','1a2027','8fa8bc','a8bfd2','4a6b84','f2f5f8'],
-['雾绿','0a0f0c','1a211c','8fb09a','a9c4b2','4c7260','f2f6f3'],
-['陶土','100c0a','241c17','c08a6e','d3a487','96543a','faf3ee'],
-['灰紫','0d0b12','201b29','a79bbd','bdb1d0','6d5f8c','f5f2f9']]
-const accentNames=['red','blue','green','terra','violet']
-const root=document.documentElement,k='bear-stage:shared-colors',read=()=>{try{const a=accentNames.indexOf(localStorage.getItem('bearAccent'));if(a>=0)return String(a);return (document.getElementById('themeGrid') && localStorage.getItem(k+':native')==='1'?'native':localStorage.getItem(k)||'0')}catch{return '0'}}
+['青柠','101114','1b1d21','d1f99c','a4de91','407238','f5faef'],
+['冰川蓝','0b1421','16263a','9fdaff','86aaff','245e99','eef6ff'],
+['暮光紫','151122','261f38','dabaff','ab9cff','6944a1','f7f2ff'],
+['玫瑰粉','1e1119','331f2b','ffb4d3','ff96a0','a33369','fff1f6'],
+['琥珀金','19150f','30261b','ffda8d','ffad76','875114','fff7ea'],
+['月光银','101113','222428','f2f4f8','b8c3d1','485468','f3f5f8']]
+const root=document.documentElement,k='bear-stage:shared-colors',read=()=>{try{return (document.getElementById('themeGrid') && localStorage.getItem(k+':native')==='1'?'native':localStorage.getItem(k)||'0')}catch{return '0'}}
 let selected=read()
 function apply(){
  const n=colors[+selected]||colors[0],dark=root.classList.contains('dark')||root.dataset.theme==='dark'||document.body.classList.contains('lobby')
@@ -4258,8 +4258,8 @@ function apply(){
 }
 customElements.define('studio-colors',class extends HTMLElement{
  connectedCallback(){
- this.innerHTML='<strong>全站主题颜色</strong><div class="choices">'+colors.map(([label,bg,card,a,b],i)=>'<button type="button" data-i="'+i+'" style="color:#'+a+';background:#'+card+'"><em style="background:linear-gradient(120deg,#'+a+',#'+b+')"></em>'+label+'</button>').join('')+'</div>'
- this.querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.i;try{localStorage.removeItem(k+':native');localStorage.setItem(k,selected);localStorage.setItem('bearAccent',accentNames[+selected])}catch{}document.documentElement.dataset.accent=accentNames[+selected];apply()})
+ this.innerHTML='<strong>两款应用共用配色</strong><div class="choices">'+colors.map(([label,bg,card,a,b],i)=>'<button type="button" data-i="'+i+'" style="color:#'+a+';background:#'+card+'"><em style="background:linear-gradient(120deg,#'+a+',#'+b+')"></em>'+label+'</button>').join('')+'</div>'
+ this.querySelectorAll('button').forEach(b=>b.onclick=()=>{selected=b.dataset.i;try{localStorage.removeItem(k+':native');localStorage.setItem(k,selected)}catch{}apply()})
  apply()
  }
 })
